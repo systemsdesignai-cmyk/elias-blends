@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Palette (Approved Elias Blends Identity) */
+  --eb-canvas: #060608;
+  --eb-canvas-pure: #000000;
+  --eb-surface-1: #0d0d12;
+  --eb-surface-2: #14141c;
+  --eb-surface-3: #1c1c26;
+
+  /* Borders & Dividers */
+  --eb-border: #242430;
+  --eb-border-strong: #38384a;
+  --eb-ink-line: #f7f5f0;
+
+  /* Typography Ink Hierarchy */
+  --eb-text-primary: #f7f5f0;
+  --eb-text-secondary: #c2c2ce;
+  --eb-text-muted: #888898;
+
+  /* Brand Accents */
+  --eb-red: #e11d2e;
+  --eb-red-hover: #c51424;
+  --eb-red-bright: #ff283c;
+  --eb-blue: #1446d8;
+  --eb-blue-electric: #2563eb;
+  --eb-gold: #f5b700;
+
+  /* Typography Families */
+  --eb-font-display: "Barlow Condensed", sans-serif;
+  --eb-font-graffiti: "Permanent Marker", cursive;
+  --eb-font-body: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Geometry & Motion */
+  --eb-radius-sm: 6px;
+  --eb-radius-md: 10px;
+  --eb-radius-lg: 14px;
+  --eb-ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--eb-canvas);
+    color: var(--eb-text-primary);
+    font-family: var(--eb-font-body);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--eb-canvas);
+    color: var(--eb-text-primary);
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--eb-red);
+    outline-offset: 2px;
+  }
+}
+
+/* Typography utility classes */
+.font-display {
+  font-family: var(--eb-font-display);
+}
+
+.font-graffiti {
+  font-family: var(--eb-font-graffiti);
+}
+
+.font-body {
+  font-family: var(--eb-font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Controlled comic halftone textures */
+.eb-halftone {
+  background-image: radial-gradient(rgba(247, 245, 240, 0.075) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.eb-halftone-dense {
+  background-image: radial-gradient(rgba(247, 245, 240, 0.14) 1.35px, transparent 1.35px);
+  background-size: 10px 10px;
+}
+
+.eb-halftone-red {
+  background-image: radial-gradient(rgba(225, 29, 46, 0.2) 1.25px, transparent 1.25px);
+  background-size: 12px 12px;
+}
+
+.eb-halftone-blue {
+  background-image: radial-gradient(rgba(20, 70, 216, 0.24) 1.25px, transparent 1.25px);
+  background-size: 12px 12px;
+}
+
+/* Seamless logo edge feather so pure-black logo artwork integrates directly into hero canvas */
+.eb-logo-seamless {
+  -webkit-mask-image: radial-gradient(ellipse 76% 76% at 50% 50%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 76% at 50% 50%, #000 68%, transparent 100%);
+}
+
+/* Barber pole stripe textures & smooth compositor-only rotation */
+@keyframes eb-barber-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -64px, 0);
+  }
+}
+
+@keyframes eb-barber-slide-x {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-45.25px, 0, 0);
+  }
+}
+
+@keyframes eb-halftone-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, -6px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes eb-blade-buzz {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 1.2px, 0);
+  }
+}
+
+.eb-blade-buzz {
+  animation: eb-blade-buzz 0.06s linear infinite;
+  will-change: transform;
+}
+
+.eb-barber-stripe-track {
+  background: repeating-linear-gradient(
+    -45deg,
+    #e11d2e 0px,
+    #e11d2e 10px,
+    #f7f5f0 10px,
+    #f7f5f0 16px,
+    #1446d8 16px,
+    #1446d8 26px,
+    #f7f5f0 26px,
+    #f7f5f0 32px
+  );
+  animation: eb-barber-slide-x 6.5s linear infinite;
+  will-change: transform;
+}
+
+.eb-barber-pole-cylinder {
+  animation: eb-barber-scroll 3.8s linear infinite;
+  will-change: transform;
+}
+
+.eb-halftone-ambient {
+  animation: eb-halftone-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.eb-anim-paused {
+  animation-play-state: paused !important;
+}
+
+/* Jagged brush swipe clip for 25% OFF banner */
+.eb-brush-band {
+  clip-path: polygon(
+    1.5% 8%,
+    98.5% 0%,
+    100% 22%,
+    97.5% 48%,
+    99.5% 78%,
+    97% 98%,
+    0.5% 94%,
+    2.5% 65%,
+    0% 35%
+  );
+}
+
+/* Clean hidden scrollbar for horizontal swipeable mobile gallery */
+.eb-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.eb-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced-motion accessibility compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .eb-barber-stripe-track,
+  .eb-barber-pole-cylinder,
+  .eb-halftone-ambient,
+  .eb-blade-buzz {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

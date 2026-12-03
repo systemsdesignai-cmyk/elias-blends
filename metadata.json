@@ -1,0 +1,6 @@
+{
+  "name": "Elias Blends",
+  "description": "Independent barber in Wheaton, Maryland. Fresh cuts, clean blends, $20 standard cuts, 25% off for first-time clients, and $30 house calls. Blend In. Stand Out.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
