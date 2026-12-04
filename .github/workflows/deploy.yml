@@ -1,0 +1,11 @@
+Deploy the existing Elias Blends frontend to GitHub Pages.
+
+- Inspect the repository and existing deployment workflows.
+- Configure the correct Vite base path.
+- Create or update the GitHub Actions deployment workflow.
+- Build and verify the production output.
+- Preserve all approved designs, animations and functionality.
+- Commit and push the necessary deployment changes.
+- Verify successful deployment and provide the live URL.
+- Zero additional expenditure.
+- Do not modify unrelated resources.
